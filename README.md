@@ -1,51 +1,63 @@
 # fullstack-web-building
 
-Satu skill Agent Skills untuk merancang dan membangun website/web app yang terasa spesifik, rapi, dan selesai—bukan template AI generik. Skill ini berfokus pada variabel anti-slop-web-design: desain brief-first, Taste profile, anti-berantakan, anti-gradasi murahan, motion stack (GSAP/ScrollTrigger, Motion, Lenis, parallax), skeleton shimmer, visual feedback, Floating Pill, Command Palette, serta anatomy landing page dan praktik web modern.
+One Agent Skill for designing, building, debugging, and verifying websites that feel specific, tidy, and finished—never like a generic AI template. The `anti-slop-web-design` skill covers brief intake, a persistent Taste profile, anti-clutter and anti-cheap-gradient rules, no emoji logos, no default blue click/hover flash, a motion budget (GSAP/ScrollTrigger, Motion, Lenis, parallax), skeleton shimmer, visual feedback, Floating Pill, Command Palette, landing page anatomy, and modern web practice.
 
-Skill ini mengikuti format [Agent Skills](https://agentskills.io/): satu folder dengan `SKILL.md` bermetadata `name` dan `description`, plus `references/`. Format ini dipakai oleh banyak agent coding lintas platform.
+The skill follows the [Agent Skills](https://agentskills.io/) convention: a single folder with `SKILL.md` (`name` and `description` frontmatter) plus `references/`. That convention is understood by many coding agents.
 
-## Isi repo
+## Repository contents
 
 ```
 skills/anti-slop-web-design/
-├── SKILL.md                    # instruksi utama + quality gates
-├── agents/openai.yaml          # metadata tampilan untuk agent OpenAI/Codex
-└── references/
-    ├── project-intake.md       # pertanyaan brief, minimum brief, checklist gate
-    └── taste.md                # template profil selera user (.deslop/taste.md)
-install.sh                      # pasang ke beberapa lokasi skill agent
-AGENTS.md                       # petunjuk untuk agent yang membaca AGENTS.md
-LICENSE                         # MIT
+├── SKILL.md
+├── agents/openai.yaml
+├── references/
+│   ├── project-intake.md
+│   ├── taste.md
+│   ├── recipes.md
+│   ├── profile.md
+│   ├── verification.md
+│   └── agent-compat.md
+└── scripts/
+    ├── init-taste.sh
+    └── verify.sh
+install.sh
+AGENTS.md  ·  CLAUDE.md  ·  GEMINI.md
+LICENSE
 ```
 
-## Keunggulan
+## Strengths
 
-- **Brief-first, bukan tebak-tebakan.** Pertanyaan wajib "konsep thema apa yang akan di gunakan?" dan intake ringkas mengumpulkan tujuan, audiens, konten, dan kendala sebelum menyentuh kode.
-- **Taste profile yang persisten.** Pilihan, penolakan, dan pengecualian user disimpan di `.deslop/taste.md` dan mengalahkan checklist generik—tetapi tidak pernah mengecualikan keterbacaan dan kontras.
-- **Anti-slop dengan kriteria observable.** "Hero + tiga kartu", glass/blob dekoratif, badge acak, copy palsu, metrik rekaan, dan motion tanpa tujuan ditolak berdasarkan alasan, bukan selera semata.
-- **Anti-berantakan yang terukur.** Satu grid, satu spacing scale, peran tipografi, box gambar stabil, dan pemeriksaan overflow/overlap di 360/768/1440 px termasuk long-content case.
-- **Anti-gradasi murahan.** Gradien hanya boleh untuk depth, state, atau data; maksimal dua stop dari palet, kontras diverifikasi, dan pengecualian harus tercatat di Taste profile.
-- **Spesifikasi interaksi modern.** GSAP + ScrollTrigger dengan cleanup dan `matchMedia`, Motion untuk state komponen, Lenis dengan integrasi ScrollTrigger yang benar, parallax yang dibatasi dan GPU-friendly, skeleton shimmer yang tidak menggeser layout, feedback <100 ms, Floating Pill, dan Command Palette yang benar-benar berfungsi.
-- **Anatomy landing page.** Urutan section mengikuti keraguan pengunjung, satu aksi utama per viewport, dan tidak ada section tanpa pekerjaan.
-- **Jujur soal verifikasi.** Setiap gate menuntut bukti; jika lint/build/preview tidak bisa dijalankan, keterbatasannya harus dinyatakan, bukan diklaim lolos.
-- **Logo tanpa emoji.** Aturan eksplisit: pakai SVG/XML atau aset ikon proper, dengan nama aksesibel dan stroke/grid konsisten.
-- **Portable lintas agent.** Satu SKILL.md standar dapat dipakai opencode, Claude Code, Codex, dan agent lain yang membaca SKILL.md/AGENTS.md.
+- **Brief-first.** The mode fast path and one grouped batch of blocking questions gather purpose, audience, content, and constraints before code. "You decide" is a valid answer that is recorded and acted on.
+- **Persistent Taste profile.** Choices, rejections, and scoped exceptions live in `.deslop/taste.md` and outrank generic checklists, except where legibility and correctness are at stake.
+- **Observable anti-slop checks.** Generic hero-plus-three-cards, decorative glass/blobs, random badges, filler copy, fabricated claims, and motion without a job are rejected with reasons, not taste alone.
+- **Measurable anti-clutter.** One grid, one spacing scale, consistent text roles, stable image boxes, and explicit checks at 360/768/1440 px including long-content cases.
+- **No cheap decoration.** Gradients are allowed only for depth, state, or data, with at most two palette stops, verified contrast, and a recorded scope.
+- **No emoji logos and no blue interaction flash.** Emoji are replaced by SVG/XML or proper icon assets; default blue tap/hover effects are replaced by theme-colored states while `:focus-visible` stays visible.
+- **Modern interaction spec.** GSAP contexts with cleanup and `matchMedia`, Motion for component state, Lenis wired correctly to ScrollTrigger, bounded GPU-friendly parallax, layout-stable skeleton shimmer, feedback within 100 ms, Floating Pill, and a working Command Palette.
+- **Motion budget.** CSS transitions by default; each of Motion, GSAP, Lenis, and parallax must be named in the brief with a reason and one owner.
+- **Landing page anatomy.** Sections follow the visitor's decision path; one primary action per viewport; no section without a job.
+- **Honest verification.** `scripts/verify.sh`, a fixed browser protocol, and an evidence log make checks repeatable; anything not checked is reported as not checked.
+- **Cross-agent.** One standard skill folder, plus CLI install, context-file fallbacks, and per-agent paths.
 
-## Kekurangan
+## How common gaps are handled
 
-- **Berat untuk tugas kecil.** Banyak pertanyaan dan gate bisa terasa berlebihan untuk bug satu baris atau perubahan copy tanpa dampak visual.
-- **Butuh keputusan user.** Skill sengaja berhenti dan bertanya; tidak cocok untuk request "langsung jadi" tanpa brief atau delegasi eksplisit.
-- **Butuh disiplin konteks.** Taste profile baru efektif jika user konsisten mengoreksi dan agent benar-benar menulisnya ke `.deslop/taste.md`.
-- **Motion bisa over-engineering.** GSAP, Lenis, dan parallax tidak diperlukan untuk situs sederhana; tanpa penilaian, daftar fitur ini bisa mendorong animasi yang tidak perlu.
-- **Bukan pengganti pengujian nyata.** Skill memberi checklist dan fallback reduced-motion, tetapi tetap perlu browser, lint, build, dan tes dari repo yang sebenarnya.
-- **Tidak membawa tool sendiri.** Tidak ada test runner, linter, atau renderer bawaan; kualitas bergantung pada perintah yang sudah ada di proyek.
-- **Bahasa campuran.** Instruksi utama berbahasa Inggris dengan beberapa frasa Indonesia ("konsep thema...", "anti-berantakan", "anti-gradasi murahan"); tim yang hanya memakai bahasa lain mungkin perlu menerjemahkan.
-- **Dukungan lintas agent tidak seragam.** Agent yang tidak mendukung SKILL.md hanya akan melihat `AGENTS.md`; pengenalan penuh tetap bergantung pada kemampuan tool masing-masing.
-- **Perlu restart agent.** Skill dimuat saat startup; setelah instalasi atau pembaruan, agent harus di-restart.
+| Earlier gap | Built-in mechanism |
+|---|---|
+| Too heavy for a small fix | **Scope modes and fast path**: Tweak / Screen / Flow. A narrow non-visual bug skips the theme question, intake, and full gates; only relevant gates run. |
+| Depends on user decisions | **One grouped batch, max four blocking questions**, concrete options, and an explicit "you decide" protocol that records assumptions and continues instead of stalling or guessing silently. |
+| Taste profile hard to maintain | `scripts/init-taste.sh <project>` creates `taste.md`, `recipes.md`, and `profile.md` from templates; a dated one-line log format and a re-audit step make recording automatic. Legacy `gosto.md` is honored. |
+| Motion libraries can be over-engineered | **Motion budget defaults to none**: CSS first, and GSAP, Motion, Lenis, or parallax only with a named reason in the brief and a single owner per element. |
+| Guidance is not real testing | **`references/verification.md`** gives a fixed evidence log for automated checks, rendered viewports, states, keyboard, forced-colors, and reduced motion. `scripts/verify.sh` checks the skill itself; project lint/build/test commands are discovered, never guessed. |
+| No bundled tooling | Bundled scripts handle install, Taste initialization, and integrity checks. Project checks use the repository's own tooling, so no framework or dependency is assumed. |
+| Mixed-language instructions | All skill files, templates, and docs are English. `scripts/verify.sh` fails if legacy mixed-language markers return. |
+| Uneven agent support | `install.sh` covers opencode, `~/.agents/skills`, Claude Code, Codex, and Cursor-style paths, plus `--target DIR` and `--project DIR`. `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` provide context fallback; `openai.yaml` supplies agent metadata; `references/agent-compat.md` documents every path. |
+| Reload needed after install | The installer prints an explicit restart instruction and the compatibility reference lists reload steps for each agent. |
+| Default blue tap/hover flash | Explicit rule plus gate: `-webkit-tap-highlight-color: transparent`, theme-colored hover/active states, and a visible on-theme `:focus-visible` ring. |
+| Emoji used as a logo or icon | Explicit rule plus gate: SVG/XML or a proper icon asset with an accessible name, one stroke weight, and one grid. |
 
-## Instalasi untuk semua orang
+## Installation
 
-### Cara cepat
+### One command
 
 ```bash
 git clone https://github.com/zyraaatod/fullstack-web-building.git
@@ -53,55 +65,50 @@ cd fullstack-web-building
 ./install.sh
 ```
 
-Script menyalin skill ke lokasi yang dikenali oleh opencode, Claude Code, Codex, dan folder eksternal `~/.agents/skills`. Jika folder sudah ada, script melewatinya; gunakan `./install.sh --force` untuk menimpa. Restart agent setelah instalasi.
-
-### Manual per agent
-
-| Agent | Lokasi skill global |
-|---|---|
-| opencode | `~/.config/opencode/skill/anti-slop-web-design/` |
-| Claude Code | `~/.claude/skills/anti-slop-web-design/` |
-| Codex / agent OpenAI | `~/.codex/skills/anti-slop-web-design/` |
-| External skills (auto-loaded) | `~/.agents/skills/anti-slop-web-design/` |
-| Agent lain dengan Agent Skills | `~/.<nama-agent>/skills/anti-slop-web-design/` |
-
-Contoh:
-
-```bash
-mkdir -p ~/.config/opencode/skill
-git clone https://github.com/zyraaatod/fullstack-web-building.git /tmp/fullstack-web-building
-cp -R /tmp/fullstack-web-building/skills/anti-slop-web-design ~/.config/opencode/skill/
+```text
+Usage: ./install.sh [--force] [--no-global] [--target DIR] [--project DIR]
 ```
 
-### Project-local
+The installer copies the skill to each global location it finds and skips existing folders unless `--force` is given. Use `--target` for any other agent's skill directory and `--project <dir>` for project-local installation. Restart the agent afterward.
 
-Salin folder `skills/anti-slop-web-design/` ke dalam project:
+### Manual paths
 
-- opencode: `.opencode/skill/anti-slop-web-design/` atau daftarkan folder induknya lewat `skills.paths` di `opencode.json`
-- Claude Code: `.claude/skills/anti-slop-web-design/`
-- Agent lain: ikuti konvensi folder skill masing-masing
+| Agent / loader | Global skill directory |
+|---|---|
+| opencode | `~/.config/opencode/skill/anti-slop-web-design/` |
+| opencode external skills | `~/.agents/skills/anti-slop-web-design/` |
+| Claude Code | `~/.claude/skills/anti-slop-web-design/` |
+| Codex / OpenAI agents | `~/.codex/skills/anti-slop-web-design/` |
+| Cursor-style loaders | `~/.cursor/skills/anti-slop-web-design/` |
+| Any Agent Skills agent | `install.sh --target <documented skill dir>` |
 
-Agent yang membaca `AGENTS.md` juga akan menemukan petunjuk pemakaian jika repo ini di-clone ke dalam project.
+Project-local: `<project>/.opencode/skill/anti-slop-web-design/` or `<project>/.claude/skills/anti-slop-web-design/`. opencode can also read any parent folder via `skills.paths` in `opencode.json`. See [agent compatibility](skills/anti-slop-web-design/references/agent-compat.md) for details and reload steps.
 
-## Verifikasi instalasi
+## Verify the installation
 
-Tanyakan pada agent: "Use anti-slop-web-design to build my landing page." Skill aktif jika agent:
+Ask the agent: "Use anti-slop-web-design to build my landing page." The skill is active when it:
 
-1. bertanya "konsep thema apa yang akan di gunakan?" sebelum merancang;
-2. memeriksa atau membuat `.deslop/taste.md`;
-3. menyebut anti-berantakan, anti-gradasi murahan, dan quality gates saat review.
+1. asks "What theme concept will you use?" before designing;
+2. checks or creates `.deslop/taste.md`;
+3. names anti-clutter, anti-cheap gradients, no blue click/hover flash, no emoji icons, and the verification gates during review.
 
-## Pemakaian singkat
+To check the package itself:
 
-1. Jawab pertanyaan tema dan intake; boleh delegasi dengan "you decide" jika ingin agent yang memilih.
-2. Biarkan agent menulis brief ringkas dan token desain sebelum kode.
-3. Koreksi pilihan visual; agent akan mencatatnya di Taste profile.
-4. Minta agent menjalankan lint/typecheck/build dan audit render di 360/768/1440 px.
+```bash
+./skills/anti-slop-web-design/scripts/verify.sh
+```
 
-## Atribusi
+## Usage
 
-Pola Taste profile (choices, rejections, exceptions, screen roles) diadaptasi dari skill **deslop** karya [Guto](https://byguto.com) / [@henrik404](https://x.com/henrik404). Terima kasih atas pendekatan "ask before deciding" dan "show, don't describe".
+1. Answer the theme question and the short intake; "you decide" delegates choices to the agent.
+2. Let the agent write the compact brief, tokens, and motion budget before code.
+3. Correct visual decisions; the agent writes them into the Taste profile.
+4. Ask the agent to run `scripts/verify.sh`, the project's lint/typecheck/build/tests, and the rendered verification log.
 
-## Lisensi
+## Attribution
 
-MIT. Lihat [LICENSE](LICENSE).
+The Taste profile pattern (choices, rejections, scoped exceptions, screen roles) is adapted from the **deslop** skill by [Guto](https://byguto.com) / [@henrik404](https://x.com/henrik404), whose "ask before deciding" and "show, don't describe" approach shaped this work.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

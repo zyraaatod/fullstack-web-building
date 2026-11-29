@@ -1,32 +1,42 @@
 ---
 name: anti-slop-web-design
-description: Design, build, rebuild, improve, and debug polished websites with responsive layouts, clear interactions, refined non-stiff visual polish, and secure defaults. Ask the user for the theme concept first, recognize any named design style, read the project's Taste profile, and enforce anti-berantakan and anti-gradasi-murahan rules plus GSAP/ScrollTrigger, Motion, Lenis, parallax, skeleton shimmer, visual feedback, Floating Pill, Command Palette, landing page anatomy, modern web guidance, and anti-bug, anti-hack, anti-slop, test, performance, and professional-quality gates. Use for new web experiences, redesigns, upgrades, substantial visual or functional improvements, and layout, motion, or visual-neatness fixes.
+description: Design, build, rebuild, improve, debug, and verify polished websites and web app interfaces with production-grade craft and no generic AI look. Ask the theme concept first, read the project Taste profile, enforce anti-clutter, anti-cheap-gradient, and no-blue-click rules, and apply GSAP/ScrollTrigger, Motion, Lenis, parallax, skeleton shimmer, visual feedback, Floating Pill, Command Palette, landing page anatomy, and modern web guidance. Use for new web experiences, redesigns, upgrades, substantial visual or functional improvements, and layout, motion, or neatness fixes.
 ---
 
 # Anti-slop web design
 
-## Anti-slop UI baseline
+Use this skill to create a new website, web app, or substantial web experience, including rebuilds, redesigns, restyles, and visual upgrades. The goal is a useful, distinctive interface grounded in the product, audience, content, and constraints—not a familiar template with decorative polish. Motion, loading states, and navigation patterns follow the same rule: they must earn their place. Recorded user taste outranks generic defaults, but never outranks legibility or correctness.
 
-Apply these rules only when this skill creates, edits, or evaluates a user-facing interface; skip them for non-UI tasks.
+## Scope modes and fast path
 
-- Ground the visual direction in the real purpose, audience, content, and supplied brand assets. Give the interface a polished hierarchy, readable type, balanced spacing, and deliberate imagery.
-- Avoid default AI templates, arbitrary glass or gradients, meaningless badges, filler copy, fabricated metrics or testimonials, and decorative motion. Every section and control needs a clear job.
-- Treat phone, tablet, and desktop layouts as core requirements. Preserve readability, contrast, keyboard and touch access, and reduced-motion support; fix clipping and overflow.
-- Never use emoji as a logo, brand mark, favicon, or app icon. Use SVG/XML or a proper icon asset, with an accessible name and a stroke/grid consistent with the icon set.
-- Make controls work, repair observed bugs within scope, and use secure defaults: keep secrets out of client code, validate untrusted input, and encode output for its context.
+Classify the request before running any checklist, and say which mode you chose.
 
+| Mode | When | What runs |
+|---|---|---|
+| **Tweak** | One detail changes and the page organization stays (a label, spacing, button state, or a small bug) | Theme question only when visual identity is affected. Run anti-bug, anti-slop UI, anti-blue-default, and the relevant state checks. Skip intake, wireframes, and the full gate walk. |
+| **Screen** | One new or redesigned screen or landing page | Full cycle: theme, brief, Taste profile, tokens, implementation, verification, audit. |
+| **Flow** | Several linked screens with steps or branches | Full cycle on every path, plus shared ruler and cross-screen consistency checks. |
 
-Use this skill when creating a new website, web app, or substantial new web experience, including rebuilds, redesigns, restyles, and visual upgrades. The goal is a useful, distinctive interface grounded in the product, audience, content, and constraints—not a familiar template with decorative polish. Motion, loading states, and navigation patterns follow the same rule: they must earn their place. Recorded user taste outranks generic defaults.
+A narrow non-visual bug fix skips the theme question and all design gates. If a Tweak starts reorganizing the page or touching another screen, stop and promote it to Screen or Flow. Between two modes, use the larger one.
 
 ## Mandatory theme question for every create or rebuild
 
-For any web interface work—new build, rebuild, redesign, restyle, theme change, or substantial upgrade—ask the user first, in the user's language:
+For any visual interface work—new build, rebuild, redesign, restyle, theme change, or substantial upgrade—ask the user first, in the user's language:
 
-> "konsep thema apa yang akan di gunakan?"
+> "What theme concept will you use?"
 
-Do not sketch, scaffold, pick colors, edit CSS, or write markup before the user answers or explicitly delegates the choice. For a narrow bug fix with no visual change, skip the question. If the answer is vague, ask one focused follow-up about the mood, references, palette, typography, density, or motion; never replace it with a generic default and call that a theme.
+Do not sketch, scaffold, pick colors, edit CSS, or write markup before the user answers or explicitly delegates the choice. For a narrow bug fix with no visual change, skip the question. If the answer is vague, ask one focused follow-up about mood, references, palette, typography, density, or motion; never substitute a generic default and call it a theme.
 
-Record the answer as **Theme concept** in the brief and carry it into every implementation decision. If the user says "you decide," choose a specific theme concept, state it plainly, and record it instead of asking the same question twice.
+Record the answer as **Theme concept** in the brief and carry it into every implementation decision. If the user says "you decide," choose a specific theme concept, state it plainly, and record it instead of asking again.
+
+## Efficient questions and delegation
+
+- Ask one grouped batch of only blocking questions. Cap it at four; anything else becomes a recorded assumption. Do not re-ask what the brief, repository, or Taste profile already answers.
+- Use the question tool with concrete options and the recommended option first. Without one, ask a numbered list and wait.
+- A visual question is shown on a real piece of the screen, never only described.
+- Missing asset, copy, data, or an opinion only the user has: ask. If the user allows a provisional piece, mark it provisional in the output and say what was left out.
+- "You decide" is a real answer: make coherent choices, write them into the brief and Taste profile, and continue without repeating the question.
+- If an answer opens a new doubt, ask once more; otherwise proceed.
 
 ## Taste profile (integrated Taste skill)
 
@@ -34,8 +44,8 @@ Taste is the user's recorded preference, not a guess from trends. Read it before
 
 ### Where it lives
 
-- Use `<project>/.deslop/taste.md` if it exists. Legacy `<project>/.deslop/gosto.md` counts as the same file; never rename or move it without asking. If no taste file exists, copy [taste template](references/taste.md) into the project and tell the user.
-- Also read `<project>/.deslop/recipes.md` (the project ruler: palette, fonts, surfaces, components, local rules) and `<project>/.deslop/profile.md` (product language, output target, icon/illustration stance, starting vetoes) when present. Never write to the templates; only to the project copies.
+- Use `<project>/.deslop/taste.md` if it exists. Legacy `<project>/.deslop/gosto.md` is the same file; never rename or move it without asking.
+- When a project has no Taste profile, run `scripts/init-taste.sh <project>` to create `.deslop/taste.md`, `.deslop/recipes.md`, and `.deslop/profile.md` from the bundled templates, then tell the user. Never write to the templates inside the skill folder.
 - Precedence: `taste.md` → `recipes.md` → `profile.md` → this skill's checklists. An exception applies only inside its recorded scope; contrast, text size, and reading are never excepted.
 
 ### What to record
@@ -48,10 +58,10 @@ Taste is the user's recorded preference, not a guess from trends. Read it before
 
 ### How to use it
 
-- Ask before deciding; never replace a question with an assumption. Do not re-ask what `taste.md` or `profile.md` already answers.
-- A visual question is shown on a real piece of the screen, never only described. Missing assets, copy, data, or an opinion only the user has: ask. If the user allows a provisional piece, mark it provisional in the output and say what was left out.
+- Append one dated line per decision immediately: `- Choice — Home: preferred the annotated product view over a feature grid (2026-11-29)`.
+- Ask before deciding; never replace a question with an assumption.
 - Re-audit the final result as if someone else built it, then filter findings through `taste.md` exceptions. Your own design picks up slop without you noticing.
-- When the user chooses, rejects, or praises during a session, append a line to `taste.md` immediately. Reopen an exception only when the user asks or an outside look finds a real usage problem.
+- Reopen an exception only when the user asks or an outside look finds a real usage problem.
 
 ## Theme recognition and layout literacy
 
@@ -70,9 +80,9 @@ Judge layout and neatness with observable checks:
 
 End with a short theme/layout audit: name the recognized theme, list the tokens and layout rules used, and flag any remaining mismatch.
 
-## Anti-berantakan: penataan grid, teks, gambar, dan objek
+## Anti-clutter: grid, text, imagery, and object layout
 
-"Berantakan" means the interface looks assembled from unrelated scraps: arbitrary gaps, competing alignments, mismatched object styles, or text and images fighting their containers. Treat it as a layout defect, not a matter of taste. Define the layout system as tokens before writing markup, then verify the rendered result at narrow, medium, and wide widths.
+Clutter means the interface looks assembled from unrelated scraps: arbitrary gaps, competing alignments, mismatched object styles, or text and images fighting their containers. Treat it as a layout defect, not a matter of taste. Define the layout system as tokens before writing markup, then verify the rendered result at narrow, medium, and wide widths.
 
 ### Grid and containers
 
@@ -82,15 +92,15 @@ End with a short theme/layout audit: name the recognized theme, list the tokens 
 - Take spacing from one small scale (for example 4/8/16/24/40/64). No magic margins, per-element offsets, or "looks about right" values.
 - Check 320/360, 768, and 1440 px plus long-content cases. No overlap, clipping, orphaned row, horizontal scroll, or awkward empty column.
 
-### Teks
+### Text
 
 - Use one type scale with named roles (display, heading, body, caption). The same role means the same size, weight, line height, and tracking everywhere.
-- Keep measure readable (roughly 45-75 characters); avoid full-width paragraphs, centered long copy, and lines that leave a single orphan word.
+- Keep measure readable (roughly 45–75 characters); avoid full-width paragraphs, centered long copy, and lines that leave a single orphan word.
 - Align text to the grid and left-align body copy by default. Use `<br>` only for an intentional break in short display text, never to fake columns or spacing.
 - Reserve room for dynamic text: long labels, translations, missing data, and error messages must not push controls off-grid or overlap neighbors.
 - Keep contrast adequate over every surface or image; no text trapped in a crop or hidden by an overlay.
 
-### Gambar
+### Imagery
 
 - Declare aspect ratio or explicit dimensions for every image so the layout does not shift while loading.
 - Use `object-fit` and a deliberate `object-position` focal point. No stretched faces, cut-off subjects, or random crops.
@@ -98,7 +108,7 @@ End with a short theme/layout audit: name the recognized theme, list the tokens 
 - Use real, purpose-bearing imagery with alt text; decorative images get empty alt. Serve responsive sources and lazy-load below the fold.
 - Never make an image the only source of meaning for an adjacent control or label.
 
-### Objek lain (icons, buttons, cards, badges, media)
+### Other objects (icons, buttons, cards, badges, media)
 
 - Use one icon set, one stroke weight, one radius/elevation language, and one button height per size. The same object must look identical in every context.
 - Take icon-to-label and label-to-edge gaps from the spacing scale; align icon and text baselines, not bounding-box tops.
@@ -114,11 +124,19 @@ End with a short theme/layout audit: name the recognized theme, list the tokens 
 - Make it accessible: `<svg role="img" aria-label="Brand name">` or `<img alt="Brand name">`; a decorative icon beside a visible wordmark gets `aria-hidden="true"`. Never rely on the emoji name to carry meaning.
 - Check the mark in both themes, at favicon size, on light/dark surfaces, and at 360 px; it must stay legible and on-brand without color alone.
 
-### Kerapian audit (before handoff)
+### No blue tap or hover flash
 
-Inspect the actual render, not only the code. Walk each check: (1) one grid token set, (2) shared edges aligned, (3) spacing from the scale, (4) text roles and measure consistent, (5) images undistorted with stable boxes, (6) object styles and states consistent, (7) no overflow, overlap, or clipping at 360/768/1440 and with long content. Fix every failure and name any check that could not be run.
+- Remove the browser default blue tap highlight and any blue click/hover flash: set `-webkit-tap-highlight-color: transparent` and avoid UA-default blue backgrounds, borders, or outlines on `:hover` and `:active`.
+- Replace it with theme-colored states: a surface tint, accent border, opacity change, or transform from the design tokens. State changes must not move neighbors.
+- Keep keyboard accessibility: `:focus-visible` must remain clearly visible, use the theme's accent or neutral at sufficient contrast, and keep constant geometry. Never delete focus styles just to remove the blue ring.
+- Blue may appear only when the approved palette includes it and it has a deliberate role. It is never the default interaction color.
+- Verify hover, active, focus, and touch states at 360/768/1440 px, in dark mode, and under `forced-colors` where a system ring replaces the theme ring.
 
-## Anti-gradasi murahan
+### Neatness audit (before handoff)
+
+Inspect the actual render, not only the code. Walk each check: (1) one grid token set, (2) shared edges aligned, (3) spacing from the scale, (4) text roles and measure consistent, (5) images undistorted with stable boxes, (6) object styles and states consistent, (7) no default blue interaction flash and visible theme focus, (8) no overflow, overlap, or clipping at 360/768/1440 and with long content. Fix every failure and name any check that could not be run.
+
+## Anti-cheap gradients
 
 A default purple→blue or rainbow mesh behind a heading is a slop signal, not identity. Gradients are allowed only when they carry meaning.
 
@@ -157,6 +175,15 @@ Rules: one primary action per viewport; order follows the visitor's doubts, not 
 ## Motion stack (GSAP + ScrollTrigger, Motion, Lenis, parallax)
 
 Motion shows hierarchy, explains a relationship, or confirms an action. If removing it loses nothing, remove it. Under `prefers-reduced-motion`, show the final state immediately; keep content readable and usable without JS.
+
+### Motion budget (default: none)
+
+- Default to CSS `transition`/`animation` for hover, focus, disclosure, and simple entrance states. No library for a one-off fade.
+- Add Motion (motion.dev / Framer Motion) only for component-level state such as `AnimatePresence`, layout changes, drag, or gesture feedback.
+- Add GSAP + ScrollTrigger only when motion is tied to scroll progress or several elements must be coordinated on a timeline.
+- Add Lenis only for long narrative pages with controlled scroll or pinned sequences; never on ordinary forms, dashboards, or short pages.
+- Add parallax only for one or two layers that carry a real narrative. No decorative depth behind text.
+- Every added library must be named in the brief with its reason. If the reason disappears, remove the library. One library owns one element—never animate the same node with two engines.
 
 ### GSAP + ScrollTrigger
 
@@ -229,7 +256,7 @@ Motion shows hierarchy, explains a relationship, or confirms an action. If remov
 
 ## Non-negotiable quality gates
 
-Treat these as hard gates, not aspirations. Do not hand off while any gate fails. Fix the cause, not the symptom, and never mark a gate as passed without evidence. If the environment cannot verify something, state exactly what was not checked.
+Treat these as hard gates, not aspirations. Do not hand off while any gate fails. Fix the cause, not the symptom, and never mark a gate as passed without evidence. If the environment cannot verify something, state exactly what was not checked. In Tweak mode, walk only the gates relevant to the change.
 
 ### Anti-bug
 
@@ -241,6 +268,7 @@ Treat these as hard gates, not aspirations. Do not hand off while any gate fails
 
 - Reject the default AI look: interchangeable hero plus three cards, decorative gradient or glass blobs, random badges, oversized vague headlines, filler copy, fabricated statistics or testimonials, and unrelated stock imagery.
 - No emoji as a logo, brand mark, favicon, app icon, or icon. Use SVG/XML or a proper icon asset with an accessible name and the same stroke/grid as the icon set.
+- No default blue tap/hover flash. Theme-colored hover, active, and focus states remain visible with unchanged geometry.
 - Every visual element must earn its place through the brief or the recognized theme. Remove decoration that would survive being moved to an unrelated product.
 
 ### Anti-slop layout
@@ -248,23 +276,14 @@ Treat these as hard gates, not aspirations. Do not hand off while any gate fails
 - Use one grid and one spacing scale; align shared edges and baselines; keep related items grouped and whitespace intentional.
 - No clipping, overlap, horizontal overflow, orphaned elements, cramped controls, awkward wrapping, or arbitrary gaps at narrow, medium, and wide viewports.
 
-### Anti-berantakan (kerapian)
+### Anti-clutter (neatness)
 
-- Enforce the grid, teks, gambar, and objek rules above. A layout that merely "looks fine" at one viewport is not a pass.
+- Enforce the grid, text, imagery, and object rules above. A layout that merely "looks fine" at one viewport is not a pass.
 - Verify rendered alignment, stable image boxes, consistent text roles, and identical object styling at narrow, medium, and wide widths; state any viewport or state that was not checked.
 
-### Anti-gradasi murahan
+### Anti-cheap gradients
 
 - No decorative gradient behind hero or headings, no gradient text by default, no glow blobs or rainbow mesh. A gradient is allowed only for depth, state, or data, with at most two palette stops and verified contrast. Exceptions must be recorded in `taste.md` with scope.
-
-### Motion and interaction gate
-
-- Every animation has a job and a reduced-motion fallback that shows the final state. GSAP, Motion, and Lenis each have one owner per element, explicit cleanup, no orphaned triggers or RAF loops, no layout-shifting animation, and no scroll hijack.
-- Skeletons mirror the final layout and always end in a real state; every action has visible feedback within 100 ms. Floating Pill and Command Palette are collision-free, keyboard reachable, and contain no dead commands.
-
-### Taste alignment
-
-- Read `taste.md`/`recipes.md`/`profile.md` before deciding; ask instead of inventing, show visual choices instead of describing them, and record new choices, rejections, and exceptions immediately. Re-audit with exceptions applied only inside their recorded scope.
 
 ### Anti-bad UX
 
@@ -281,16 +300,26 @@ Treat these as hard gates, not aspirations. Do not hand off while any gate fails
 - Ship only features the brief actually needs, fully working. No stub controls, fake data presented as real, duplicate functionality, or features that add friction without user value.
 - Every feature needs a clear entry point, expected input, success and failure path, and visible state. Remove half-implemented or misleading features instead of dressing them up.
 
+### Motion and interaction gate
+
+- Every animation has a job, a named owner, and a reduced-motion fallback that shows the final state immediately. GSAP, Motion, and Lenis have explicit cleanup, no orphaned triggers or RAF loops, no layout-shifting animation, and no scroll hijack.
+- Skeletons mirror the final layout and always end in a real state; every action has visible feedback within 100 ms. Floating Pill and Command Palette are collision-free, keyboard reachable, and contain no dead commands.
+
+### Taste alignment
+
+- Read `taste.md`/`recipes.md`/`profile.md` before deciding; ask instead of inventing, show visual choices instead of describing them, and record new choices, rejections, and exceptions immediately. Re-audit with exceptions applied only inside their recorded scope.
+
 ### Anti-hack
 
 - No shortcuts that sacrifice security, correctness, or maintainability: no hardcoded secrets in client code, unsafe HTML or script sinks, skipped input validation or authorization, ignored errors, disabled checks, or copy-pasted workarounds.
 - Follow the existing stack's conventions and least-privilege integrations. Treat third-party code as untrusted, keep dependencies minimal and justified, and never bypass types, lint, or tests to make something pass.
 
-### Auto test
+### Auto test and verification
 
-- After any change, run the repo's existing lint, typecheck, build, and tests using commands discovered in manifests or docs. Do not guess a framework or skip verification.
-- Add or update focused tests for changed behavior and edge cases when a test setup exists. If none exists, run the strongest available check (build, syntax, or smoke test) and state the limitation.
-- Fix failures caused by the change before handoff; never silence tests, types, or lint to force a pass. Report what was actually run.
+- Run `scripts/verify.sh` for the skill's own integrity: frontmatter, reference links, language consistency, rule presence, and installer syntax.
+- Run the repo's lint, typecheck, build, and tests using commands discovered in manifests or docs. Do not guess a framework or skip verification.
+- Follow [verification protocol](references/verification.md) for the rendered browser checks and record evidence in its log. If a check cannot run, name the limitation instead of claiming a pass.
+- Add or update focused tests for changed behavior when a test setup exists. Never silence tests, types, or lint to force a pass.
 
 ### Performance
 
@@ -317,13 +346,13 @@ Refine the rendered result, not just the code. Professional polish looks intenti
 
 ## Before starting a new project
 
-Do not begin visual design, scaffolding, or implementation until you have collected enough information to make the project specific. First inspect any existing brief, repository, assets, and `.deslop/` files the user has supplied. Then ask one concise, tailored batch of questions for the missing decisions. Do not ask again for information already given.
+Do not begin visual design, scaffolding, or implementation until you have collected enough information to make the project specific. First inspect any existing brief, repository, assets, and `.deslop/` files the user has supplied. Then ask one concise, tailored batch of blocking questions for the missing decisions. Do not ask again for information already given.
 
 Use [project intake](references/project-intake.md) to select questions. Cover, as relevant: purpose and success, intended users, pages and content, features and key flows, brand and visual direction, platform and integrations, and practical constraints such as accessibility, responsive behavior, language, SEO, privacy, and delivery. Ask about real copy, images, logos, and data; if unavailable, ask whether the user wants help creating them. Use clear options where they reduce effort, and allow the user to delegate choices.
 
-Wait for answers to the blocking questions before starting dependent design or build work. If details are missing but not blocking, state a small set of assumptions and continue only when they cannot materially change the product, structure, or visual direction. If the user says “you decide,” make coherent choices and record them in the brief rather than asking the same questions again. For an existing project or a narrow edit, inspect the current product and ask only about genuinely unresolved decisions; do not run the full intake by rote.
+Wait for answers to the blocking questions before starting dependent design or build work. If details are missing but not blocking, state a small set of assumptions and continue only when they cannot materially change the product, structure, or visual direction. If the user says "you decide," make coherent choices and record them in the brief rather than asking the same questions again. For an existing project or a narrow edit, inspect the current product and ask only about genuinely unresolved decisions; do not run the full intake by rote.
 
-Once the brief is sufficient, summarize the product, audience, primary task, required pages/features, content/assets, visual direction, motion needs, and constraints in a compact design brief. Ask for correction only when a material ambiguity remains; otherwise proceed.
+Once the brief is sufficient, summarize the product, audience, primary task, required pages/features, content/assets, visual direction, motion budget, and constraints in a compact design brief. Ask for correction only when a material ambiguity remains; otherwise proceed.
 
 ## Design and implementation rules
 
@@ -334,6 +363,7 @@ Once the brief is sufficient, summarize the product, audience, primary task, req
 - Make all requested features concrete in the interface: specify what each control does, what happens after actions, and the relevant loading, empty, error, success, and disabled states. Do not present nonfunctional controls as finished UI.
 - Prioritize readable contrast, semantic structure, keyboard use, visible focus, accessible labels, and touch-friendly controls. Respect reduced-motion preferences when motion is used.
 - Use supplied brand assets and existing stack conventions. Do not introduce a new framework, external service, font, image source, or dependency without a concrete need. Do not copy a reference site; extract the user's requested qualities and create an original result.
+- Translate the approved Theme concept into concrete tokens before coding: color roles (background, surface, text, accent, states), type pairing and scale, spacing rhythm, layout grammar, imagery treatment, elevation, and motion. Every major style decision must be traceable to the brief or the chosen theme; otherwise revise it first.
 - Treat motion as part of the design system: choose one primary engine (GSAP for scroll timelines, Motion for component state), add Lenis only when scroll control is needed, and define the reduced-motion fallback before writing animation code.
 - Design every state, not only the happy path: skeleton, empty, loading, error, success, disabled, and focus are laid out before implementation.
 - Use the project's Taste profile as the source of truth for preferences; this skill's checklists are defaults, not overrides of recorded user choices.
@@ -345,8 +375,8 @@ Once the brief is sufficient, summarize the product, audience, primary task, req
 - Check real rendered layouts at representative narrow, medium, and wide viewports when a preview is available. Fix clipped content, horizontal overflow, awkward line breaks, cramped controls, image crops, and uneven spacing.
 - Use fluid sizing and intentional layout changes at breakpoints. Keep touch targets comfortable, maintain readable type, and account for browser safe areas where relevant.
 - Use animation and depth to clarify hierarchy or interaction. Scroll reveals, 3D effects, and glass surfaces should feel restrained, work with touch and keyboard use, and never hide essential content. Prefer short, GPU-friendly motion; avoid continuous effects and expensive blur or filters when they add little value. Respect reduced-motion settings.
-- Translate the approved Theme concept into concrete tokens before coding: color roles (background, surface, text, accent, states), type pairing and scale, spacing rhythm, layout grammar, imagery treatment, elevation, and motion. Every major style decision must be traceable to the brief or the chosen theme; otherwise revise it first.
-- Apply a slop rejection gate. Remove anything that would still look right on an unrelated product: generic hero plus three cards, decorative gradients or glass, random blobs, oversized vague headlines, unrelated stock imagery, repeated rounded containers, arbitrary badges, decorative icons, filler copy, fabricated metrics or testimonials, and motion without a job. Keep a detail only when it carries meaning for this product or theme.
+- Translate the approved Theme concept into concrete tokens before coding: color roles, type pairing and scale, spacing rhythm, layout grammar, imagery treatment, elevation, and motion. Every major style decision must be traceable to the brief or the chosen theme.
+- Apply a slop rejection gate. Remove anything that would still look right on an unrelated product: generic hero plus three cards, decorative gradients or glass, random blobs, oversized vague headlines, unrelated stock imagery, repeated rounded containers, arbitrary badges, decorative icons, filler copy, fabricated metrics or testimonials, and motion without a job.
 
 ## Bug fixing and web security
 
@@ -355,14 +385,19 @@ Once the brief is sufficient, summarize the product, audience, primary task, req
 - Never expose credentials, private keys, or server-only configuration in client code. Apply authentication, authorization, session, CSRF, upload, and dependency protections when those features exist. Give integrations and third-party code only the access they need.
 - Use safe link attributes for new tabs, avoid leaking sensitive details in errors, and preserve the existing stack's security controls. Do not claim a site is secure or audited without evidence; call out material security risks that remain.
 
+## Cross-agent use
+
+The skill is a standard Agent Skills folder: one `SKILL.md` with `name`/`description` frontmatter plus `references/`. Install it with `install.sh` from the repository, or copy the folder manually into any agent that supports skills. See [agent compatibility](references/agent-compat.md) for exact paths, project-local options, and reload steps. Agents that only read `AGENTS.md`-style context files are covered by the repository's `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` pointers.
+
 ## Review before handoff
 
-Review the work against the collected brief, not against a generic notion of “modern.” Check that the primary task is obvious, page hierarchy fits the content, every requested feature has a defined interaction, the visual language is coherent, and the layout works at relevant screen sizes. When a preview is available, inspect the actual rendered interface and correct visible mismatches. Report any unresolved content, behavior, or rendering limitations plainly.
+Review the work against the collected brief, not against a generic notion of "modern." Check that the primary task is obvious, page hierarchy fits the content, every requested feature has a defined interaction, the visual language is coherent, and the layout works at relevant screen sizes. When a preview is available, inspect the actual rendered interface and correct visible mismatches. Report any unresolved content, behavior, or rendering limitations plainly.
 
 - Theme fidelity: compare the rendered interface to the recorded Theme concept and name where each palette, typography, layout, imagery, and motion choice came from. Fix drift before handoff.
 - Upgrade proof: for rebuild, redesign, or upgrade work, compare before and after against the brief. Confirm a real improvement in hierarchy, readability, responsiveness, and working behavior—not just a new coat of paint.
 - Slop sweep: remove any surviving default-template element from the rejection gate above, then recheck contrast, focus states, touch targets, narrow and wide layouts, and reduced-motion behavior.
+- Interaction sweep: confirm there is no blue tap/hover flash, that focus is visible and on-theme, and that no emoji is used as a logo or icon.
 - Motion and taste sweep: does each animation clarify hierarchy or confirm action, does the reduced-motion version show the final state immediately, do skeletons match the final layout, and do recorded taste choices and vetoes explain the decisions without any exception applied outside its scope?
-- Gate check: walk every gate one by one—anti-bug, anti-slop UI, anti-slop layout, anti-berantakan, anti-gradasi murahan, anti-bad UX, anti-bad UI, anti-bad web features, motion and interaction, taste alignment, anti-hack, auto test, performance, professional craft, and professional visual refinement. Do not hand off with an open failure; report what was run and what remains unverified.
+- Gate check: walk every gate relevant to the mode—anti-bug, anti-slop UI, anti-slop layout, anti-clutter, anti-cheap gradients, anti-bad UX, anti-bad UI, anti-bad web features, motion and interaction, taste alignment, anti-hack, auto test and verification, performance, professional craft, and professional visual refinement. Do not hand off with an open failure; report what was run and what remains unverified.
 
-For substantial or multi-page work, consult [project intake](references/project-intake.md) for the brief checklist, review prompts, and expanded gate list.
+For substantial or multi-page work, consult [project intake](references/project-intake.md) for the brief checklist and review prompts, and [verification protocol](references/verification.md) for the evidence log.
