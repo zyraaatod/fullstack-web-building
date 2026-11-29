@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti-Slop Web Design"
+  short_description: "Brief-first, distinctive website design and build"
+  default_prompt: "Use $anti-slop-web-design to plan and build my website; ask for missing brief details first."
