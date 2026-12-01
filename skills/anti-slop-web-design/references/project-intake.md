@@ -22,12 +22,99 @@ Promote upward if the change starts reorganizing the page or touching another sc
 4. **Features and flows:** What must users be able to do? For each important task, what starts it, what information is needed, and what does success look like? Are there roles, permissions, or account states?
 5. **Content:** Is final copy, product data, imagery, and contact/business information available? If not, should the assistant draft it or use clearly labeled temporary content? Is there real proof, or should the proof section be omitted?
 6. **Brand and direction:** Is there a logo asset, palette, typeface, existing site, or reference? What qualities should the design express, and what should it avoid? Ask what specifically they like in a reference instead of copying it. Confirm the gradient stance. No logo asset means an original SVG/icon mark; emoji are never accepted as a logo, favicon, or app icon.
-7. **Motion budget:** How much motion fits—none, subtle, moderate, expressive? Are scroll reveals, pinned steps, parallax, or smooth scrolling actually needed? Would a Command Palette, a Floating Pill, or skeleton screens with shimmer add value? Default to CSS transitions; name a library only with a reason. Is reduced motion required?
-8. **Interaction defaults:** Confirm no default blue tap/hover flash and theme-colored focus states are wanted. Ask whether high-contrast/forced-colors support matters.
-9. **Technology and integration:** Is there an existing repository, framework, CMS, API, analytics, payment, authentication, or deployment target? Is GSAP/ScrollTrigger, Motion, or Lenis already installed and owned by existing code?
-10. **Constraints:** Which languages, locations, accessibility needs, SEO requirements, privacy or legal requirements, performance targets, and deadlines matter?
-11. **Deliverable:** Design direction, clickable prototype, frontend implementation, or end-to-end product? What belongs in handoff?
-12. **Taste profile:** Does `<project>/.deslop/taste.md` (or legacy `gosto.md`) exist? If not, may the assistant run `scripts/init-taste.sh <project>` to create the Taste, recipes, and profile files? Note immediate vetoes.
+7. **Inspiration / Pinterest research:** Do you have reference sites, screenshots, or Pinterest pins? If not, should I search Pinterest/web for UI/UX inspiration? What keywords, style, industry, mood, or color should I search? After searching, I will present 3-5 curated references with URL, what to adopt, and what to avoid, then ask you to pick direction before designing.
+8. **Motion budget:** How much motion fits—none, subtle, moderate, expressive? Are scroll reveals, pinned steps, parallax, or smooth scrolling actually needed? Would a Command Palette, a Floating Pill, or skeleton screens with shimmer add value? Default to CSS transitions; name a library only with a reason. Is reduced motion required?
+9. **Interaction defaults:** Confirm no default blue tap/hover flash and theme-colored focus states are wanted. Ask whether high-contrast/forced-colors support matters.
+10. **Technology and integration:** Is there an existing repository, framework, CMS, API, analytics, payment, authentication, or deployment target? Is GSAP/ScrollTrigger, Motion, or Lenis already installed and owned by existing code?
+11. **Constraints:** Which languages, locations, accessibility needs, SEO requirements, privacy or legal requirements, performance targets, and deadlines matter?
+12. **Deliverable:** Design direction, clickable prototype, frontend implementation, or end-to-end product? What belongs in handoff?
+13. **Taste profile:** Does `<project>/.deslop/taste.md` (or legacy `gosto.md`) exist? If not, may the assistant run `scripts/init-taste.sh <project>` to create the Taste, recipes, and profile files? Note immediate vetoes.
+
+## Deep-dive question bank (ask as needed, batched)
+
+Ask only relevant questions. Cap each batch at four. Mark unanswered non-blocking items as assumptions.
+
+### Business & goal
+- What problem does the website solve, and for whom?
+- What is the primary conversion/success action (buy, book, contact, sign up, download, read)?
+- What makes this offer/product different from competitors?
+- Are there business constraints: budget, deadline, must-have launch scope, phased rollout?
+- What existing metrics/feedback should improve (bounce, conversion, trust, speed, clarity)?
+
+### Audience & context
+- Who are primary/secondary users? What are their goals, fears, and objections?
+- What device/context dominates: mobile on-the-go, desktop work, tablet, mixed?
+- What user proficiency level should be assumed (beginner, general, expert)?
+- Any accessibility needs: screen reader, keyboard-only, low vision, color blindness, motor, cognitive?
+- Any regional/cultural/language expectations?
+
+### Content & information architecture
+- What pages/screens are required now vs later?
+- What content is final, draft, or missing (copy, images, video, icons, logo, legal, pricing)?
+- What is the content hierarchy per page: must-see first, supporting, optional?
+- Do you need blog/news/case study/portfolio/docs/help center?
+- Who provides/approves content, and what tone/voice should copy use?
+- Are there existing brand guidelines, naming rules, or forbidden claims?
+
+### Features & user flows
+- What are top 3 user flows end-to-end?
+- What form fields are required, optional, and validated? What happens after submit?
+- Does the site need search, filters, sort, pagination, account, dashboard, or admin?
+- Are there roles/permissions (guest, user, admin, staff)?
+- What integrations are needed: email, CRM, analytics, payment, map, chat, booking, CMS?
+- What edge cases matter: empty state, no results, payment fail, slow network, duplicate submit?
+
+### Visual design & branding
+- Do you have brand assets: logo, colors, fonts, icon style, imagery style?
+- What 3 adjectives should the UI feel like? What should it avoid?
+- Light, dark, or both? Any color constraints or brand colors to preserve?
+- Preferred density: spacious, balanced, compact?
+- Any references you like/dislike? What exactly works/doesn't?
+- Should I search Pinterest/web for inspiration? Preferred keywords: industry + style + platform (e.g., "fintech dashboard minimal dark pinterest").
+- Any component preferences: cards, tables, charts, illustrations, photos, 3D, minimal icons?
+
+### UX, interaction & motion
+- How much motion: none, subtle, moderate, expressive?
+- Need skeleton loading, optimistic updates, toasts, modals, drawers, command palette?
+- Any critical interactions: drag-drop, upload, multi-step form, realtime updates, chat?
+- Should navigation be simple topbar, sidebar, mega menu, bottom nav, or mixed?
+- What feedback is required after actions (save, error, payment, submit)?
+- Reduced-motion support required? Any performance/device constraints?
+
+### Accessibility, i18n & compliance
+- Target WCAG level or accessibility expectations?
+- Languages/locales needed now/later? RTL support?
+- Legal/privacy needs: cookie consent, privacy policy, terms, age gate, GDPR/PDPA-like requirements?
+- Any content restrictions, disclaimers, or regulated claims?
+
+### SEO, analytics & growth
+- Is SEO important? Target keywords/pages? Need metadata/schema/sitemap/OG?
+- Analytics/events needed: page views, CTA clicks, form submits, purchases?
+- Need newsletter, social sharing, referral, or marketing landing variants?
+- Any performance budget (LCP/INP/CLS, bundle size, image budget)?
+
+### Technical & delivery
+- Existing stack/repo/hosting/deployment target?
+- Need CMS, static site, SSR, SPA, or hybrid?
+- Data source: hardcoded, API, database, headless CMS?
+- Auth/payment/email/file storage needed?
+- Browser/device support targets?
+- Handoff expectation: Figma-like direction, code, docs, tests, deployment?
+
+## Inspiration research workflow (Pinterest/web)
+
+When the user asks for inspiration, has no clear theme, or wants Pinterest references:
+
+1. **Clarify search intent** (1 short question if needed): platform, industry, style, mood, color, component type.
+2. **Search web/Pinterest** using available tools:
+   - `websearch` queries like `site:pinterest.com <keyword> UI design`, `site:pinterest.com <keyword> web dashboard`, `<keyword> UX inspiration pinterest board`.
+   - `webfetch` promising result pages for details when useful.
+   - If results are weak, try Dribbble/Behance/Awwwards/Mobbin-style queries without claiming direct API access.
+3. **Curate 3-5 references**. For each: URL, source, what to adopt (layout/type/color/motion/component), what to avoid (slop/clutter/contrast/accessibility issues).
+4. **Ask user to pick** one direction or elements to combine. Do not copy a reference; extract principles.
+5. **Record in brief/taste**: chosen references, adopted qualities, rejected qualities.
+
+Limitations: no official Pinterest API integration; availability depends on web search/fetch results. Be transparent if a specific pin/board cannot be accessed.
 
 ## Minimum useful brief
 
@@ -54,6 +141,7 @@ For a single landing page, this may be only a few answers. For a marketplace, da
 - **Pages / content:**
 - **Features / key flows:**
 - **Brand / visual direction (including gradient and logo/emoji stance):**
+- **Inspiration references (URLs, adopt/avoid):**
 - **Motion budget (GSAP, Motion, Lenis, parallax, skeleton, feedback, pill, palette):**
 - **Assets / copy availability:**
 - **Technology / integrations:**

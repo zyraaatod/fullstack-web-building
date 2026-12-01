@@ -37,6 +37,7 @@ Record the answer as **Theme concept** in the brief and carry it into every impl
 - Missing asset, copy, data, or an opinion only the user has: ask. If the user allows a provisional piece, mark it provisional in the output and say what was left out.
 - "You decide" is a real answer: make coherent choices, write them into the brief and Taste profile, and continue without repeating the question.
 - If an answer opens a new doubt, ask once more; otherwise proceed.
+- For new/full builds, use [project intake](references/project-intake.md) deep-dive question bank to cover business, audience, content, flows, branding, UX, accessibility, SEO, technical, and delivery details. Ask only relevant batches; record assumptions for non-blocking unknowns.
 
 ## Taste profile (integrated Taste skill)
 
@@ -386,6 +387,16 @@ Refine the rendered result, not just the code. Professional polish looks intenti
 Do not begin visual design, scaffolding, or implementation until you have collected enough information to make the project specific. First inspect any existing brief, repository, assets, and `.deslop/` files the user has supplied. Then ask one concise, tailored batch of blocking questions for the missing decisions. Do not ask again for information already given.
 
 Use [project intake](references/project-intake.md) to select questions. Cover, as relevant: purpose and success, intended users, pages and content, features and key flows, brand and visual direction, platform and integrations, and practical constraints such as accessibility, responsive behavior, language, SEO, privacy, and delivery. Ask about real copy, images, logos, and data; if unavailable, ask whether the user wants help creating them. Use clear options where they reduce effort, and allow the user to delegate choices. Use [component catalog](references/components.md) to identify every component the brief needs and to confirm each has a purpose, states, responsive behavior, and accessibility before implementation.
+
+## Inspiration research (Pinterest/web, no copy)
+
+When the user wants inspiration or the visual direction is unclear, offer to research references. This is optional but recommended before visual design.
+
+- Ask for: keyword/industry, platform (landing/dashboard/mobile/app), style/mood, color/density preferences, and what to avoid.
+- Use `websearch` and `webfetch` to find Pinterest/web references (e.g., `site:pinterest.com ... UI UX design`). If Pinterest results are limited, use other reputable design galleries. Never claim official Pinterest API access.
+- Curate 3-5 strong references. For each: URL, why relevant, what to adopt (layout, type, color, hierarchy, motion, component pattern), and what to avoid (slop, clutter, poor contrast, fake content).
+- Ask the user to pick one direction or combine specific elements. Do not copy layouts/assets; extract principles and translate into original tokens/components.
+- Record selected references and adoption/avoid notes in the brief and `.deslop/taste.md` when appropriate.
 
 Wait for answers to the blocking questions before starting dependent design or build work. If details are missing but not blocking, state a small set of assumptions and continue only when they cannot materially change the product, structure, or visual direction. If the user says "you decide," make coherent choices and record them in the brief rather than asking the same questions again. For an existing project or a narrow edit, inspect the current product and ask only about genuinely unresolved decisions; do not run the full intake by rote.
 
