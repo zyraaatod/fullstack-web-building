@@ -46,6 +46,10 @@ feedback within 100 ms             [pass / fail + note]
 skeleton ends in a real state      [pass / fail + note]
 no orphaned animation or RAF loop  [pass / fail + note]
 claims and data are real           [pass / fail + note]
+component inventory complete       [pass / fail + components checked]
+component states complete          [pass / fail + note]
+component a11y/focus/responsive    [pass / fail + note]
+no dead/fake component behavior    [pass / fail + note]
 ```
 
 ## 4. Taste filter

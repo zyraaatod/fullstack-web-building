@@ -66,6 +66,7 @@ For a single landing page, this may be only a few answers. For a marketplace, da
 
 - **Anti-bug:** do controls work as labeled? Are empty/loading/success/error/disabled states and edge cases covered? Was the changed flow actually run? If not, state what was not verified.
 - **Anti-slop UI:** is any generic AI-template element, filler copy, fabricated claim, or decoration without a job still present? No emoji as logo/icon; no default blue tap/hover flash; focus still visible.
+- **Anti-slop components:** was every component inventoried and checked for purpose, complete states, token consistency, responsive behavior, keyboard/focus, and real behavior? Are complex components (table, modal, carousel, command palette, upload, date picker, chart, checkout, editor, drag-drop) fully accessible?
 - **Anti-slop layout:** one grid and spacing scale, aligned edges and baselines, no clipping, overlap, overflow, orphaned elements, or cramped controls at any viewport.
 - **Anti-clutter (neatness):** are grid, text roles, image boxes, and object states consistent at 360/768/1440 and with long content?
 - **Anti-cheap gradients:** are gradients absent as decoration? Any allowed gradient is meaning-bearing, uses at most two palette stops, passes contrast, and is recorded in `taste.md` with scope.

@@ -1,6 +1,6 @@
 ---
 name: anti-slop-web-design
-description: Design, build, rebuild, improve, debug, and verify polished websites and web app interfaces with production-grade craft and no generic AI look. Ask the theme concept first, read the project Taste profile, enforce anti-clutter, anti-cheap-gradient, and no-blue-click rules, and apply GSAP/ScrollTrigger, Motion, Lenis, parallax, skeleton shimmer, visual feedback, Floating Pill, Command Palette, landing page anatomy, and modern web guidance. Use for new web experiences, redesigns, upgrades, substantial visual or functional improvements, and layout, motion, or neatness fixes.
+description: Design, build, rebuild, improve, debug, and verify polished websites and web app interfaces with production-grade craft and no generic AI look. Ask the theme concept first, read the project Taste profile, enforce anti-clutter, anti-cheap-gradient, and no-blue-click rules, and apply component-by-component anti-slop rules, GSAP/ScrollTrigger, Motion, Lenis, parallax, skeleton shimmer, visual feedback, Floating Pill, Command Palette, landing page anatomy, and modern web guidance. Use for new web experiences, redesigns, upgrades, substantial visual or functional improvements, and layout, motion, or neatness fixes.
 ---
 
 # Anti-slop web design
@@ -158,6 +158,34 @@ Use native platform features before adding libraries. Every dependency needs a c
 - View Transitions API for genuine navigational changes when supported, with a static fallback. CSS transitions are enough for simple state changes.
 - Verify in the browser at 360/768/1440, with long content, empty/loading/error states, keyboard only, and reduced motion on.
 
+## Component system (all components, anti-slop by default)
+
+Consult [component catalog](references/components.md) before building, upgrading, or auditing any component. Every component must be understood in four dimensions: **purpose**, **structure/content**, **states/behavior**, and **responsive/a11y**. Do not ship a component because it is common; ship it because the brief needs it.
+
+### Global component rules
+
+- **Inventory first:** identify all components present/needed (atoms, layout, navigation, content, forms, data, overlays, commerce, auth/system, specialized). Mark each as required, optional, or remove.
+- **Complete states:** default, hover, focus-visible, active, disabled, loading, empty, error, success, selected, expanded/collapsed, read-only—as applicable. Missing states are defects.
+- **Token-driven:** spacing, type, color, radius, shadow, z-index, motion come from recipes/tokens. No magic values or per-component visual dialects.
+- **No dead/fake UI:** controls do real work; no placeholder links/buttons presented as final; no fake metrics/testimonials/logos.
+- **Responsive and accessible:** 360/768/1440, long content, zoom, keyboard, screen reader name/role/state, WCAG AA contrast, 44px touch targets where applicable.
+- **No slop signals:** no emoji logo/icon, no blue tap flash, no decorative gradients, no generic card grids/filler, no layout-shifting motion.
+
+### Component families (build/audit expectations)
+
+| Family | Common components | Anti-slop focus |
+|---|---|---|
+| **Atomic** | heading, text, link, button, icon, image, avatar, badge/tag/chip, divider, tooltip | Clear hierarchy, real labels/actions, accessible names, no decorative icons/badges, stable geometry. |
+| **Layout/structure** | header/topbar, footer, section, container, grid, sidebar/drawer, split pane, sticky/floating bar | One grid/spacing scale, aligned edges, no overflow/collision, safe-area/z-index discipline. |
+| **Navigation** | navbar, mega menu, breadcrumb, tabs, pagination, stepper, TOC, command palette, search, back-to-top/FAB | Current location obvious, keyboard reachable, no dead links, mobile fallback, no hidden critical nav. |
+| **Content/presentation** | hero, card, feature block, testimonial, pricing, FAQ/accordion, carousel, gallery/lightbox, timeline, stats, empty state | Real content/proof, no filler sections, no fake social proof, purposeful motion, clear CTA path. |
+| **Forms/input** | text/textarea, select/combobox, checkbox/radio/switch, date/time, upload, OTP, wizard, inline validation, search/filter/sort | Visible labels, specific errors, keyboard/manual entry, no data loss, accessible grouping and announcements. |
+| **Data/management** | table/data grid, list, kanban, calendar, chart, KPI widget, notification/activity feed | Responsive data strategy, no color-only meaning, loading/empty/error states, bulk/action clarity. |
+| **Overlays/feedback** | modal/dialog, drawer/sheet, dropdown/popover, toast/snackbar, alert/banner, progress/spinner/skeleton | Focus trap/restore, Escape/close behavior, honest feedback, no blocking critical flow, reduced-motion fallback. |
+| **Commerce/transaction** | product card/listing, product detail, cart/mini cart, checkout/payment, order tracking/invoice | Clear price/stock/totals, no dark patterns, secure/trust cues honest, failure recovery, accessible controls. |
+| **Auth/account/system** | login/register/reset/OTP, profile/user menu, settings, cookie consent/privacy, theme/language switcher | Clear auth states/errors, no hidden logout, privacy choices without dark patterns, preference persistence. |
+| **Specialized** | rich text editor, chat, map, media player, drag-and-drop, file manager, permissions/roles UI | Keyboard alternatives, semantic output, fallbacks, privacy/perf care, no drag-only or media-only critical paths. |
+
 ## Landing page anatomy (only what the brief needs)
 
 A landing page is a decision path, not a fixed stack of sections. Choose sections by the visitor's next question; cut anything that cannot answer a real objection.
@@ -271,6 +299,15 @@ Treat these as hard gates, not aspirations. Do not hand off while any gate fails
 - No default blue tap/hover flash. Theme-colored hover, active, and focus states remain visible with unchanged geometry.
 - Every visual element must earn its place through the brief or the recognized theme. Remove decoration that would survive being moved to an unrelated product.
 
+### Anti-slop components
+
+- Audit every component against [component catalog](references/components.md): purpose, structure/content, states/behavior, responsive/a11y.
+- No component ships without relevant states: default, hover, focus-visible, active, disabled, loading, empty, error, success, selected/expanded as applicable.
+- No dead or misleading components: links navigate, buttons act, forms submit/validate, search/filters affect results, menus/overlays open-close correctly.
+- No fake component content: fabricated testimonials, metrics, logos, pricing claims, chat messages, notifications, or data presented as real.
+- Component visuals are token-driven and consistent: same radius/elevation/icon style/state language across the product; no one-off component dialects.
+- Complex components (table, carousel, modal, command palette, date picker, upload, chart, checkout, editor, drag-drop) must include keyboard behavior, focus management, and reduced-motion/fallback handling.
+
 ### Anti-slop layout
 
 - Use one grid and one spacing scale; align shared edges and baselines; keep related items grouped and whitespace intentional.
@@ -348,7 +385,7 @@ Refine the rendered result, not just the code. Professional polish looks intenti
 
 Do not begin visual design, scaffolding, or implementation until you have collected enough information to make the project specific. First inspect any existing brief, repository, assets, and `.deslop/` files the user has supplied. Then ask one concise, tailored batch of blocking questions for the missing decisions. Do not ask again for information already given.
 
-Use [project intake](references/project-intake.md) to select questions. Cover, as relevant: purpose and success, intended users, pages and content, features and key flows, brand and visual direction, platform and integrations, and practical constraints such as accessibility, responsive behavior, language, SEO, privacy, and delivery. Ask about real copy, images, logos, and data; if unavailable, ask whether the user wants help creating them. Use clear options where they reduce effort, and allow the user to delegate choices.
+Use [project intake](references/project-intake.md) to select questions. Cover, as relevant: purpose and success, intended users, pages and content, features and key flows, brand and visual direction, platform and integrations, and practical constraints such as accessibility, responsive behavior, language, SEO, privacy, and delivery. Ask about real copy, images, logos, and data; if unavailable, ask whether the user wants help creating them. Use clear options where they reduce effort, and allow the user to delegate choices. Use [component catalog](references/components.md) to identify every component the brief needs and to confirm each has a purpose, states, responsive behavior, and accessibility before implementation.
 
 Wait for answers to the blocking questions before starting dependent design or build work. If details are missing but not blocking, state a small set of assumptions and continue only when they cannot materially change the product, structure, or visual direction. If the user says "you decide," make coherent choices and record them in the brief rather than asking the same questions again. For an existing project or a narrow edit, inspect the current product and ask only about genuinely unresolved decisions; do not run the full intake by rote.
 
@@ -398,6 +435,7 @@ Review the work against the collected brief, not against a generic notion of "mo
 - Slop sweep: remove any surviving default-template element from the rejection gate above, then recheck contrast, focus states, touch targets, narrow and wide layouts, and reduced-motion behavior.
 - Interaction sweep: confirm there is no blue tap/hover flash, that focus is visible and on-theme, and that no emoji is used as a logo or icon.
 - Motion and taste sweep: does each animation clarify hierarchy or confirm action, does the reduced-motion version show the final state immediately, do skeletons match the final layout, and do recorded taste choices and vetoes explain the decisions without any exception applied outside its scope?
-- Gate check: walk every gate relevant to the mode—anti-bug, anti-slop UI, anti-slop layout, anti-clutter, anti-cheap gradients, anti-bad UX, anti-bad UI, anti-bad web features, motion and interaction, taste alignment, anti-hack, auto test and verification, performance, professional craft, and professional visual refinement. Do not hand off with an open failure; report what was run and what remains unverified.
+- Component sweep: inventory every component on the page/screen and check it against [component catalog](references/components.md). Confirm purpose, complete states, token consistency, responsive fit, keyboard/focus behavior, and no dead/fake behavior.
+- Gate check: walk every gate relevant to the mode—anti-bug, anti-slop UI, anti-slop components, anti-slop layout, anti-clutter, anti-cheap gradients, anti-bad UX, anti-bad UI, anti-bad web features, motion and interaction, taste alignment, anti-hack, auto test and verification, performance, professional craft, and professional visual refinement. Do not hand off with an open failure; report what was run and what remains unverified.
 
 For substantial or multi-page work, consult [project intake](references/project-intake.md) for the brief checklist and review prompts, and [verification protocol](references/verification.md) for the evidence log.

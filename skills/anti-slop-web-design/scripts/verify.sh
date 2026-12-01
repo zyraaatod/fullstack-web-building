@@ -29,7 +29,10 @@ check "grep -qi 'Motion budget' \"$SKILL\"" "motion budget"
 check "grep -qi 'Scope modes and fast path' \"$SKILL\"" "scope fast path"
 check "grep -qi 'scripts/init-taste.sh' \"$SKILL\"" "taste initialization"
 check "grep -qi 'verification.md' \"$SKILL\"" "verification protocol"
+check "grep -qi 'components.md' \"$SKILL\"" "component catalog reference"
+check "grep -qi 'Anti-slop components' \"$SKILL\"" "component anti-slop gate"
 check "grep -qi 'Cross-agent use' \"$SKILL\"" "cross-agent section"
+check "[ -f \"$ROOT/references/components.md\" ]" "components.md exists"
 
 if grep -Eiq 'berantakan|konsep thema|gradasi murahan|kerapian audit|objek lain' "$SKILL" "$ROOT/references/"*.md; then
   check "false" "English-only vocabulary"
